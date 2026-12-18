@@ -1,0 +1,21 @@
+name: Generate SBOM
+on: [push, release]
+
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required to attach SBOM to GitHub Releases
+      actions: read   # Required to read workflow artifacts
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Optional: Run your build/install step here so lockfiles & dependencies are present
+      # - run: npm ci
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          format: spdx-json # Or 'cyclonedx-json'
+          output-file: sbom.spdx.json
