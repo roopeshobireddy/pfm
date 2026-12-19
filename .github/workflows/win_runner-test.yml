@@ -5,7 +5,7 @@ on:
 
 jobs:
   test-runner:
-    runs-on: [self-hosted, windows, x64, rk_win_runner]
+    runs-on: win_runner
 
     steps:
       - name: Check Windows
