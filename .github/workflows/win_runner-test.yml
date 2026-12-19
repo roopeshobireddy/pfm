@@ -1,0 +1,21 @@
+name: Windows Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: [self-hosted, windows, x64, rk_win_runner]
+
+    steps:
+      - name: Check Windows
+        run: systeminfo
+
+      - name: Check Java
+        run: java -version
+
+      - name: Check Maven
+        run: mvn -version
+
+      - name: Check Git
+        run: git --version
